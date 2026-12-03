@@ -4,27 +4,49 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
+import { getLang, switchLang, ui } from '../i18n';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  /**
+   * Where the TR/EN button leads. Leave it out on pages that exist in both
+   * languages (it is worked out from the URL, and search engines are told
+   * about the pair). Give it on pages that exist in one language only.
+   */
+  otherLangHref?: string;
 }
 
-const { title, description = site.description, image = '/og-image.jpg' } = Astro.props;
-const tagline = site.titles.join(' · ');
+const lang = getLang(Astro.url);
+const t = ui[lang];
+const other = lang === 'en' ? 'tr' : 'en';
+const { title, description = t.description, image = '/og-image.jpg', otherLangHref } = Astro.props;
+const translated = otherLangHref === undefined;
+const otherHref = otherLangHref ?? switchLang(Astro.url.pathname, other);
+
+const tagline = t.titles.join(' · ');
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
+const enUrl = new URL(lang === 'en' ? Astro.url.pathname : otherHref, Astro.site);
+const trUrl = new URL(lang === 'tr' ? Astro.url.pathname : otherHref, Astro.site);
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {translated && (
+      <>
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="tr" href={trUrl} />
+        <link rel="alternate" hreflang="x-default" href={enUrl} />
+      </>
+    )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Unheard Of · Emre Akdeniz" href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -32,6 +54,7 @@ const ogImage = new URL(image, Astro.site);
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_GB'} />
     <meta property="og:title" content={title ?? `${site.name} · ${tagline}`} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -39,8 +62,8 @@ const ogImage = new URL(image, Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <Header otherLangHref={otherHref} />
     <main id="main">
       <slot />
     </main>

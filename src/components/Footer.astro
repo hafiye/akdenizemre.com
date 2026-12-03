@@ -1,6 +1,10 @@
 ---
 import Stone from './Stone.astro';
-import { site, nav } from '../data/site';
+import { site } from '../data/site';
+import { getLang, navFor, ui } from '../i18n';
+const lang = getLang(Astro.url);
+const t = ui[lang];
+const nav = navFor(lang);
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -9,7 +13,7 @@ const year = new Date().getFullYear();
       <Stone class="foot-stone" />
       <div>
         <p class="foot-name">{site.name}</p>
-        <p class="muted">{site.titles.join(' · ')}<br />{site.location}</p>
+        <p class="muted">{t.titles.join(' · ')}<br />{t.location}</p>
       </div>
     </div>
 
@@ -27,8 +31,8 @@ const year = new Date().getFullYear();
   <div class="wrap legal">
     <span>© {year} Emre Akdeniz</span>
     <span>
-      Logo after the stone in Dürer’s <em>Melencolia I</em> ·
-      Logo &amp; website by <a href="https://nihanisler.com" target="_blank" rel="noopener">Nian</a>
+      {t.logoNote[0]} <em>Melencolia I</em>{t.logoNote[1]} ·
+      {t.madeBy} <a href="https://nihanisler.com" target="_blank" rel="noopener">Nian</a>
     </span>
   </div>
 </footer>

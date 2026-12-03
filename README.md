@@ -13,10 +13,18 @@ npx astro dev
 
 | What | File |
 |---|---|
-| Email, titles, Spotify link, **showreel** | `src/data/site.ts` (`showreelYouTubeId`) |
-| Games and Film & TV lists, **Spotify links per project** (`listen`), awards | `src/data/work.ts` |
+| Email, Spotify link, **showreel** | `src/data/site.ts` (`showreelYouTubeId`) |
+| Titles, location, menu labels, footer text (EN + TR) | `src/i18n/index.ts` |
+| Games and Film & TV lists, **Spotify links per project** (`listen`), awards | `src/data/work.ts` (Turkish for kinds/roles/awards: `terms` in `src/i18n/index.ts`) |
 | "Unheard Of" posts | `src/content/unheard-of/*.md`. Copy `_ornek-yazi.md` as a template |
-| Bio text and CV | `src/pages/bio.astro` |
+| Page text, EN and TR side by side (`copy = { en, tr }` at the top of each) | `src/views/*.astro` (bio text and CV in `Bio.astro`) |
+| yokyer text (EN + the band's TR bio) | `src/data/yokyer.ts` |
+
+## Languages
+English lives at the root (`/bio/`), Turkish under `/tr/` (`/tr/bio/`). The files in `src/pages/` and `src/pages/tr/`
+are one-line wrappers around the same view in `src/views/`; the view picks the language from the URL.
+The EN/TR button in the header links to the same page in the other language.
+Unheard Of posts are written once, in one language, and both lists link to them.
 | Colours and font | `src/styles/global.css` (top of the file) |
 | Logo (filled and outline) | `src/components/Stone.astro` |
 

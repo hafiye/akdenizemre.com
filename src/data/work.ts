@@ -29,6 +29,9 @@ export interface Listen {
 export interface Work {
   slug: string;
   title: string;
+  titleTr?: string; // only when the Turkish title differs
+  // kind, role, awards and link labels are translated in src/i18n/index.ts (terms):
+  // add a line there when you use a new word.
   kind: string; // "Game", "TV Series", "Short Film"...
   role: string;
   image: ImageMetadata;
@@ -46,6 +49,7 @@ export const games: Work[] = [
   {
     slug: 'vampire-therapist-spinoff',
     title: 'Unannounced Vampire Therapist Spin-off',
+    titleTr: 'Duyurulmamış Vampire Therapist Spin-off Oyunu',
     kind: 'Game',
     role: 'Music & Sound Design',
     image: vampireTherapist,
@@ -123,6 +127,7 @@ export const games: Work[] = [
   {
     slug: 'mindlabor',
     title: 'Mindlabor (6 games)',
+    titleTr: 'Mindlabor (6 oyun)',
     kind: 'Games',
     role: 'Music',
     image: mindlabor,

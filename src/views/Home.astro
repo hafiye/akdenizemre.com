@@ -1,0 +1,424 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import collage from '../assets/photos/collage.jpg';
+import Base from '../layouts/Base.astro';
+import Stone from '../components/Stone.astro';
+import WorkCard from '../components/WorkCard.astro';
+import PostList from '../components/PostList.astro';
+import { site } from '../data/site';
+import { games, films } from '../data/work';
+import { getLang, localize, ui } from '../i18n';
+
+const lang = getLang(Astro.url);
+const t = ui[lang];
+const copy = {
+  en: {
+    lede: 'Music and sound for games, film and television: textures that feel lived-in, cinematic and quietly haunting.',
+    hear: 'Hear the work',
+    touch: 'Get in touch',
+    award: ['Best Original Music & Best Sound Design,', ''], // around "Leila"
+    heardOn: 'Heard on',
+    credits: 'Credits',
+    count: `${games.length} games · ${films.length} films & series`,
+    listen: 'Listen',
+    reelNew: 'New showreel',
+    reelSoon: 'Coming soon. Meanwhile, listen to the Leila soundtrack.',
+    reelTitle: 'Emre Akdeniz showreel',
+    onSpotify: (name: string) => `${name} on Spotify`,
+    selected: 'Selected work',
+    games: 'Games',
+    allGames: 'All games →',
+    film: 'Film & TV',
+    allFilm: 'Full filmography →',
+    collageAlt:
+      'Black-and-white photo of Emre from behind, facing an apartment block, with clouds of teal, violet and pink ink washing over the scene',
+    series: 'Series',
+    seriesText:
+      'Notes from inside the studio: how a score takes shape, the sketches and dead ends, and the sounds that never made it into the game.',
+    read: 'Read the series →',
+    soon: 'The first entry is being written.',
+    contact: 'Contact',
+    ctaTitle: 'Working on a game, film or series?',
+  },
+  tr: {
+    lede: 'Oyunlar, film ve diziler için müzik ve ses: yaşanmışlık taşıyan, sinematik ve sessizce insanın içine işleyen dokular.',
+    hear: 'İşlerini dinleyin',
+    touch: 'İletişime geçin',
+    award: ['', ' ile En İyi Orijinal Müzik ve En İyi Ses Tasarımı'],
+    heardOn: 'Yayınlandığı yerler',
+    credits: 'İşler',
+    count: `${games.length} oyun · ${films.length} film ve dizi`,
+    listen: 'Dinleyin',
+    reelNew: 'Yeni showreel',
+    reelSoon: 'Çok yakında. Bu arada Leila’nın müziklerini dinleyebilirsiniz.',
+    reelTitle: 'Emre Akdeniz showreel',
+    onSpotify: (name: string) => `${name}, Spotify’da`,
+    selected: 'Seçili işler',
+    games: 'Oyunlar',
+    allGames: 'Tüm oyunlar →',
+    film: 'Film & Dizi',
+    allFilm: 'Tüm filmografi →',
+    collageAlt:
+      'Emre’nin arkadan çekilmiş siyah beyaz fotoğrafı: bir apartmana bakıyor, sahnenin üzerine turkuaz, mor ve pembe mürekkep bulutları yayılıyor',
+    series: 'Seri',
+    seriesText:
+      'Stüdyonun içinden notlar: bir müziğin nasıl şekillendiği, eskizler, çıkmaz sokaklar ve oyuna hiç giremeyen sesler.',
+    read: 'Seriyi okuyun →',
+    soon: 'İlk yazı yazılıyor.',
+    contact: 'İletişim',
+    ctaTitle: 'Bir oyun, film ya da dizi üzerinde mi çalışıyorsunuz?',
+  },
+}[lang];
+
+const featuredGames = games.filter((g) => g.featured);
+const featuredFilms = films.filter((f) => f.featured);
+const posts = (await getCollection('unheard-of', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+// The player next to the showreel: set in site.ts (featuredSpotify).
+const featuredEmbed = site.featuredSpotify.href.replace('open.spotify.com/', 'open.spotify.com/embed/') + '?theme=0';
+---
+<Base>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow">{t.location}</span>
+        <h1 class="name">Emre<br />Akdeniz</h1>
+        <p class="titles">
+          {t.titles.map((title) => <span>{title}</span>)}
+        </p>
+        <p class="lede">{copy.lede}</p>
+        <div class="cta">
+          <a class="btn btn-solid" href="#listen">{copy.hear}</a>
+          <a class="btn" href={localize('/contact/', lang)}>{copy.touch}</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="aura">
+          <span class="blob b1"></span>
+          <span class="blob b2"></span>
+          <span class="blob b3"></span>
+        </div>
+        <div class="stone-tilt">
+          <Stone variant="filled" class="hero-stone" />
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap credits reveal">
+      <div class="credit-item">
+        <span class="award">Kristal Piksel 2025</span>
+        <span class="muted">{copy.award[0]} <em>Leila</em>{copy.award[1]}</span>
+      </div>
+      <div class="credit-item">
+        <span class="label">{copy.heardOn}</span>
+        <span class="muted">FOX · Disney+</span>
+      </div>
+      <div class="credit-item">
+        <span class="label">{copy.credits}</span>
+        <span class="muted">{copy.count}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTEN -->
+  <section class="section" id="listen">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">{copy.listen}</span>
+          <h2>Showreel</h2>
+        </div>
+      </div>
+      <div class="listen-grid reveal">
+        <div class="reel">
+          {site.showreelYouTubeId ? (
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${site.showreelYouTubeId}`}
+              title={copy.reelTitle}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          ) : (
+            <div class="reel-soon">
+              <Stone class="reel-stone" />
+              <p class="reel-title">{copy.reelNew}</p>
+              <p class="muted">{copy.reelSoon}</p>
+            </div>
+          )}
+        </div>
+        {site.featuredSpotify && (
+          <div class="spotify">
+            <iframe
+              src={featuredEmbed}
+              title={copy.onSpotify(site.featuredSpotify.title)}
+              loading="lazy"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            ></iframe>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section class="section work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">{copy.selected}</span>
+          <h2>{copy.games}</h2>
+        </div>
+        <a class="btn" href={localize('/games/', lang)}>{copy.allGames}</a>
+      </div>
+      <div class="grid-games">
+        {featuredGames.map((w) => <div class="reveal"><WorkCard work={w} /></div>)}
+      </div>
+
+      <div class="section-head reveal film-head">
+        <div>
+          <h2>{copy.film}</h2>
+        </div>
+        <a class="btn" href={localize('/filmography/', lang)}>{copy.allFilm}</a>
+      </div>
+      <div class="grid-films">
+        {featuredFilms.map((w) => <div class="reveal"><WorkCard work={w} shape="poster" /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- UNHEARD OF -->
+  <section class="section">
+    <div class="wrap unheard reveal">
+      <figure class="unheard-art">
+        <Image src={collage} alt={copy.collageAlt} widths={[480, 820]} sizes="(max-width: 820px) 100vw, 400px" />
+      </figure>
+      <div class="unheard-body">
+      <div class="unheard-intro">
+        <span class="eyebrow">{copy.series}</span>
+        <h2>Unheard Of</h2>
+        <p class="muted">{copy.seriesText}</p>
+        <a class="btn" href={localize('/unheard-of/', lang)}>{copy.read}</a>
+      </div>
+      <div class="unheard-posts">
+        {posts.length > 0 ? (
+          <PostList posts={posts} compact />
+        ) : (
+          <p class="soon">{copy.soon}</p>
+        )}
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact-cta">
+    <div class="wrap reveal">
+      <span class="eyebrow">{copy.contact}</span>
+      <h2 class="cta-title">{copy.ctaTitle}</h2>
+      <a class="mail aura-text" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero { position: relative; padding: clamp(36px, 7vw, 90px) 0 clamp(24px, 4vw, 48px); }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: clamp(1rem, 4vw, 4rem);
+    min-height: min(72vh, 680px);
+  }
+  .name {
+    margin: 0 0 1.4rem;
+    font-size: clamp(3.4rem, 9.5vw, 7.4rem);
+    font-weight: 800;
+    font-stretch: 125%;
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+  }
+  .titles {
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 1.6rem;
+    font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+    font-weight: 420;
+    font-stretch: 108%;
+    line-height: 1.3;
+  }
+  .lede { max-width: 30rem; color: var(--muted); font-size: 1.05rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+  .hero-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    perspective: 900px;
+  }
+  .aura { position: absolute; inset: -8%; filter: blur(48px); opacity: 0.85; }
+  .blob { position: absolute; border-radius: 50%; mix-blend-mode: screen; }
+  .b1 { width: 62%; height: 62%; left: 6%; top: 18%; background: radial-gradient(circle, rgba(108, 175, 184, 0.75), transparent 68%); animation: drift1 16s ease-in-out infinite alternate; }
+  .b2 { width: 58%; height: 58%; right: 4%; top: 6%; background: radial-gradient(circle, rgba(117, 153, 211, 0.85), transparent 68%); animation: drift2 19s ease-in-out infinite alternate; }
+  .b3 { width: 54%; height: 54%; left: 26%; bottom: 2%; background: radial-gradient(circle, rgba(178, 174, 186, 0.6), transparent 68%); animation: drift3 22s ease-in-out infinite alternate; }
+  @keyframes drift1 { to { transform: translate(14%, -10%) scale(1.12); } }
+  @keyframes drift2 { to { transform: translate(-12%, 14%) scale(0.92); } }
+  @keyframes drift3 { to { transform: translate(-8%, -16%) scale(1.1); } }
+
+  .stone-tilt {
+    position: relative;
+    width: 70%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s var(--ease);
+    animation: float 9s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -14px; }
+  }
+  .stone-tilt :global(.hero-stone) {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 30px 40px rgba(8, 10, 14, 0.55));
+  }
+
+  .credits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem 2rem;
+    margin-top: clamp(24px, 4vw, 48px);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .credit-item { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem; }
+  .credit-item .award { font-size: 0.9rem; }
+  .label { font-weight: 600; }
+
+  /* ---------- Listen ---------- */
+  .listen-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 1.2rem;
+  }
+  .reel {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(60% 80% at 20% 30%, rgba(108, 175, 184, 0.45), transparent 70%),
+      radial-gradient(60% 80% at 80% 60%, rgba(117, 153, 211, 0.5), transparent 70%),
+      radial-gradient(50% 60% at 50% 100%, rgba(178, 174, 186, 0.35), transparent 70%),
+      var(--surface);
+  }
+  .reel iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .reel-soon {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    padding: 1.5rem;
+  }
+  .reel-soon :global(.reel-stone) { width: 54px; height: 54px; color: var(--text); margin-bottom: 1rem; opacity: 0.9; }
+  .reel-title { margin: 0 0 0.3rem; font-size: 1.4rem; font-weight: 760; font-stretch: 115%; }
+  .reel-soon .muted { margin: 0; color: rgba(233, 236, 240, 0.75); }
+  .spotify { min-height: 352px; border-radius: var(--radius); overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+  .spotify iframe { display: block; width: 100%; height: 100%; min-height: 352px; border: 0; }
+
+  /* ---------- Work ---------- */
+  .grid-games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .grid-games > div, .grid-films > div { display: flex; }
+  .grid-games :global(.card), .grid-films :global(.card) { width: 100%; }
+  .film-head { margin-top: clamp(48px, 7vw, 80px); }
+  .grid-films { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+
+  /* ---------- Unheard Of ---------- */
+  .unheard {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    padding: clamp(20px, 3vw, 32px);
+    border-radius: calc(var(--radius) * 1.5);
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(70% 90% at 100% 0%, rgba(117, 153, 211, 0.16), transparent 70%),
+      radial-gradient(60% 80% at 0% 100%, rgba(108, 175, 184, 0.12), transparent 70%),
+      var(--surface);
+  }
+  .unheard-art {
+    margin: 0;
+    aspect-ratio: 1640 / 2360;
+    max-height: 560px;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .unheard-art :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .unheard-body { display: grid; gap: 2rem; padding-right: clamp(0px, 2vw, 24px); }
+  .unheard-intro p { max-width: 30rem; }
+  .soon {
+    margin: 0;
+    padding: 1.4rem 1.5rem;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+    color: var(--muted);
+  }
+
+  /* ---------- Contact ---------- */
+  .contact-cta { text-align: center; }
+  .cta-title { max-width: 18ch; margin-inline: auto; font-size: clamp(2rem, 5vw, 3.4rem); }
+  .mail {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-size: clamp(1.25rem, 3.6vw, 2.3rem);
+    font-weight: 700;
+    font-stretch: 112%;
+    text-decoration: none;
+    word-break: break-word;
+  }
+  .mail:hover { filter: brightness(1.15); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .grid-games { grid-template-columns: repeat(2, 1fr); }
+    .grid-films { grid-template-columns: repeat(2, 1fr); }
+    .listen-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 820px) {
+    .hero-grid { grid-template-columns: 1fr; min-height: 0; }
+    .hero-art { order: -1; width: min(72vw, 360px); margin: 0 auto -1rem; }
+    .credits { grid-template-columns: 1fr; }
+    .unheard { grid-template-columns: 1fr; }
+    .unheard-art { aspect-ratio: 4 / 3; max-height: none; }
+    .unheard-art :global(img) { object-position: 50% 62%; }
+  }
+  @media (max-width: 640px) {
+    .grid-games { grid-template-columns: 1fr; }
+    .grid-films { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+    .section-head { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+
+<script>
+  // The stone tilts a little toward the mouse.
+  const art = document.querySelector<HTMLElement>('.hero-art');
+  const tilt = document.querySelector<HTMLElement>('.stone-tilt');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (art && tilt && !reduce && window.matchMedia('(pointer: fine)').matches) {
+    window.addEventListener('pointermove', (e) => {
+      const r = art.getBoundingClientRect();
+      const x = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
+      const y = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
+      tilt.style.transform = `rotateY(${x * 22}deg) rotateX(${-y * 18}deg)`;
+    });
+  }
+</script>

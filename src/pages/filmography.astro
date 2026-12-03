@@ -1,25 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import WorkCard from '../components/WorkCard.astro';
-import { films } from '../data/work';
+import Filmography from '../views/Filmography.astro';
 ---
-<Base title="Film & TV" description="Film and television work by Emre Akdeniz, composer at ENC Music: Sandık Kokusu, Hudutsuz Sevda, Yaz Şarkısı and more.">
-  <div class="wrap">
-    <header class="page-head">
-      <span class="eyebrow">Work</span>
-      <h1>Film &amp; TV</h1>
-      <p>Scores for television series and films, written at ENC Music alongside Cem Tuncer and Ercüment Orkut, and for independent productions.</p>
-    </header>
-    <div class="grid">
-      {films.map((w) => <div class="reveal"><WorkCard work={w} shape="poster" /></div>)}
-    </div>
-  </div>
-</Base>
-
-<style>
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
-  .grid > div { display: flex; }
-  .grid :global(.card) { width: 100%; }
-  @media (max-width: 980px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; } }
-</style>
+<Filmography />

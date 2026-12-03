@@ -11,9 +11,10 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+// Posts are written once, in one language; the TR button leads to the Turkish list.
 const og = post.data.cover ? await getImage({ src: post.data.cover, width: 1200, format: 'jpg' }) : null;
 ---
-<Base title={post.data.title} description={post.data.description} image={og?.src}>
+<Base title={post.data.title} description={post.data.description} image={og?.src} otherLangHref="/tr/unheard-of/">
   <article class="post">
     <header class="wrap head">
       <a class="back" href="/unheard-of/">← Unheard Of</a>

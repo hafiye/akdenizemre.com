@@ -1,26 +1,32 @@
 ---
 import Stone from './Stone.astro';
-import { site, nav } from '../data/site';
+import { site } from '../data/site';
+import { getLang, localize, navFor, ui } from '../i18n';
 
+interface Props {
+  /** Where the language button goes: the same page in the other language. */
+  otherLangHref: string;
+}
+const { otherLangHref } = Astro.props;
+
+const lang = getLang(Astro.url);
+const t = ui[lang];
+const nav = navFor(lang);
+const home = localize('/', lang);
 const path = Astro.url.pathname;
-const isHome = path === '/';
+const isHome = path === home || path === home.replace(/\/$/, '');
 ---
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label={`${site.name}, home`}>
+    <a class="brand" href={home} aria-label={`${site.name}, ${t.home}`}>
       <Stone class="brand-stone" />
       <span class="brand-text">
         <span class="brand-name">{site.name}</span>
-        <span class="brand-role">{site.titles.join(' · ')}</span>
+        <span class="brand-role">{t.titles.join(' · ')}</span>
       </span>
     </a>
 
-    <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">
-      <span class="sr-only">Menu</span>
-      <span class="menu-icon" aria-hidden="true"></span>
-    </button>
-
-    <nav id="site-nav" aria-label="Main">
+    <nav id="site-nav" aria-label={lang === 'tr' ? 'Ana menü' : 'Main'}>
       <ul>
         {nav.map((item) => {
           const active = !isHome && path.startsWith(item.href.replace(/\/$/, ''));
@@ -32,6 +38,27 @@ const isHome = path === '/';
         })}
       </ul>
     </nav>
+
+    <div class="tools">
+      <div class="lang" role="group" aria-label={t.language}>
+        {lang === 'en' ? (
+          <>
+            <span class="on" aria-current="true">EN</span>
+            <a href={otherLangHref} hreflang="tr" lang="tr" aria-label="Türkçe">TR</a>
+          </>
+        ) : (
+          <>
+            <a href={otherLangHref} hreflang="en" lang="en" aria-label="English">EN</a>
+            <span class="on" aria-current="true">TR</span>
+          </>
+        )}
+      </div>
+
+      <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">{t.menu}</span>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -58,7 +85,6 @@ const isHome = path === '/';
   .bar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 1.5rem;
     min-height: 72px;
   }
@@ -66,6 +92,7 @@ const isHome = path === '/';
     display: flex;
     align-items: center;
     gap: 0.8rem;
+    margin-right: auto;
     text-decoration: none;
   }
   .brand:hover { color: var(--text); }
@@ -111,10 +138,44 @@ const isHome = path === '/';
   }
   nav a:hover::after, nav a[aria-current='page']::after { transform: scaleX(1); }
 
+  .tools { display: flex; align-items: center; gap: 0.6rem; }
+
+  /* EN | TR switch: the current language is lit, the other is a link. */
+  .lang {
+    display: flex;
+    padding: 3px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+  }
+  .lang > * {
+    display: grid;
+    place-items: center;
+    min-width: 2.3em;
+    padding: 0.32em 0.55em;
+    border-radius: 999px;
+    line-height: 1;
+  }
+  .lang .on {
+    color: var(--bg);
+    background: var(--aura);
+  }
+  .lang a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s, background-color 0.2s;
+  }
+  .lang a:hover { color: var(--text); background: rgba(190, 205, 222, 0.08); }
+
   .menu-btn { display: none; }
 
   @media (max-width: 820px) {
+    .bar { gap: 1rem; }
     .brand-role { display: none; }
+    .lang { font-size: 0.78rem; }
+    .lang > * { padding: 0.45em 0.6em; }
     .menu-btn {
       display: grid;
       place-items: center;

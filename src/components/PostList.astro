@@ -1,12 +1,14 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { getLang, locale } from '../i18n';
 
 interface Props {
   posts: CollectionEntry<'unheard-of'>[];
   compact?: boolean;
 }
 const { posts, compact = false } = Astro.props;
-const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const lang = getLang(Astro.url);
+const fmt = new Intl.DateTimeFormat(locale[lang], { day: 'numeric', month: 'short', year: 'numeric' });
 ---
 <ol class:list={['posts', { compact }]}>
   {posts.map((p, i) => (

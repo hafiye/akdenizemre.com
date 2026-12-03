@@ -1,13 +1,24 @@
 ---
 import { Image } from 'astro:assets';
 import type { Work } from '../data/work';
+import { getLang, term, ui } from '../i18n';
 
 interface Props {
   work: Work;
   shape?: 'wide' | 'poster';
 }
 const { work, shape = 'wide' } = Astro.props;
+const lang = getLang(Astro.url);
 const listen = (work.listen ?? []).filter((l) => l.href);
+const title = lang === 'tr' && work.titleTr ? work.titleTr : work.title;
+const alt =
+  lang === 'tr'
+    ? work.imageAlt
+        .replace(/ key art$/, ' kapak görseli')
+        .replace(/ soundtrack cover$/, ' albüm kapağı')
+        .replace(/ poster$/, ' afişi')
+        .replace(/^Mindlabor games:/, 'Mindlabor oyunları:')
+    : work.imageAlt;
 ---
 <article class:list={['card', shape]}>
   <div class:list={['media', { contain: work.imageFit === 'contain' }]}>
@@ -16,17 +27,17 @@ const listen = (work.listen ?? []).filter((l) => l.href);
     )}
     <Image
       src={work.image}
-      alt={work.imageAlt}
+      alt={alt}
       widths={shape === 'poster' ? [320, 520] : [460, 760]}
       sizes={shape === 'poster' ? '(max-width: 640px) 50vw, 260px' : '(max-width: 640px) 100vw, 380px'}
     />
   </div>
   <div class="body">
-    <p class="kind">{work.kind} · {work.role}</p>
-    <h3>{work.title}</h3>
+    <p class="kind">{term(work.kind, lang)} · {term(work.role, lang)}</p>
+    <h3>{title}</h3>
     {work.awards && work.awards.length > 0 && (
       <ul class="awards">
-        {work.awards.map((a) => <li class="award">{a}</li>)}
+        {work.awards.map((a) => <li class="award">{term(a, lang)}</li>)}
       </ul>
     )}
     {(work.link || listen.length > 0) && (
@@ -35,12 +46,12 @@ const listen = (work.listen ?? []).filter((l) => l.href);
           <li>
             <a class="pill listen" href={l.href} target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z" /></svg>
-              {listen.length > 1 || l.label !== 'Spotify' ? `Spotify · ${l.label}` : 'Listen on Spotify'}
+              {listen.length > 1 || l.label !== 'Spotify' ? `Spotify · ${l.label}` : ui[lang].listenOnSpotify}
             </a>
           </li>
         ))}
         {work.link && (
-          <li><a class="pill" href={work.link.href} target="_blank" rel="noopener">{work.link.label} ↗</a></li>
+          <li><a class="pill" href={work.link.href} target="_blank" rel="noopener">{term(work.link.label, lang)} ↗</a></li>
         )}
       </ul>
     )}
