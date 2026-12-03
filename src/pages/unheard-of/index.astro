@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+
+const posts = (await getCollection('unheard-of', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+<Base title="Unheard Of" description="Unheard Of: Emre Akdeniz writes about how the music gets made, from first sketches to the final mix.">
+  <div class="wrap narrow">
+    <header class="page-head">
+      <span class="eyebrow">Series</span>
+      <h1>Unheard <span class="aura-text">Of</span></h1>
+      <p>
+        Notes from inside the studio: how a score takes shape, the sketches and dead ends, the tools and the instruments,
+        and the sounds that never made it into the final cut.
+      </p>
+    </header>
+
+    {posts.length > 0 ? (
+      <PostList posts={posts} />
+    ) : (
+      <p class="soon">The first entry is being written. Follow along via <a href="/rss.xml">RSS</a>.</p>
+    )}
+  </div>
+</Base>
+
+<style>
+  .narrow { max-width: 860px; }
+  .soon { padding: 1.6rem 1.7rem; border: 1px dashed var(--line-strong); border-radius: var(--radius); color: var(--muted); }
+</style>

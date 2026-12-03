@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('unheard-of', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const og = post.data.cover ? await getImage({ src: post.data.cover, width: 1200, format: 'jpg' }) : null;
+---
+<Base title={post.data.title} description={post.data.description} image={og?.src}>
+  <article class="post">
+    <header class="wrap head">
+      <a class="back" href="/unheard-of/">← Unheard Of</a>
+      <time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}{post.data.project && ` · ${post.data.project}`}</time>
+      <h1>{post.data.title}</h1>
+      <p class="desc">{post.data.description}</p>
+    </header>
+    {post.data.cover && (
+      <figure class="wrap cover">
+        <Image src={post.data.cover} alt={post.data.coverAlt ?? ''} widths={[760, 1200]} sizes="(max-width: 900px) 100vw, 900px" />
+      </figure>
+    )}
+    <div class="wrap prose">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .post { padding: clamp(40px, 7vw, 88px) 0; }
+  .head, .prose { max-width: 740px; }
+  .cover { max-width: 900px; margin-top: 0; margin-bottom: 2.5rem; border-radius: var(--radius); overflow: hidden; }
+  .cover :global(img) { width: 100%; height: auto; }
+  .back { font-size: 0.9rem; color: var(--muted); text-decoration: none; }
+  .back:hover { color: var(--text); }
+  time {
+    display: block;
+    margin: 2rem 0 0.7rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+  .desc { color: var(--muted); font-size: 1.12rem; }
+  .head { padding-bottom: 1.6rem; margin-bottom: 2.2rem; border-bottom: 1px solid transparent; border-image: var(--aura) 1; }
+
+  .prose { font-size: 1.1rem; line-height: 1.75; }
+  .prose :global(img) { width: 100%; height: auto; margin: 2rem 0; border-radius: var(--radius); }
+  .prose :global(h2) { margin-top: 2.6rem; font-size: 1.6rem; }
+  .prose :global(h3) { margin-top: 2rem; }
+  .prose :global(a) { color: var(--teal-soft); }
+  .prose :global(blockquote) { margin: 1.6rem 0; padding: 0.2rem 0 0.2rem 1.2rem; border-left: 2px solid var(--peri); color: var(--muted); }
+  .prose :global(audio) { width: 100%; margin: 1rem 0 1.6rem; }
+  .prose :global(iframe) { width: 100%; border: 0; border-radius: var(--radius); margin: 1rem 0 1.6rem; }
+  .prose :global(code) { background: var(--surface-2); padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
+  .prose :global(li::marker) { color: var(--teal-soft); }
+</style>

@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets';
+import type { Work } from '../data/work';
+
+interface Props {
+  work: Work;
+  shape?: 'wide' | 'poster';
+}
+const { work, shape = 'wide' } = Astro.props;
+const listen = (work.listen ?? []).filter((l) => l.href);
+---
+<article class:list={['card', shape]}>
+  <div class:list={['media', { contain: work.imageFit === 'contain' }]}>
+    {work.imageFit === 'contain' && (
+      <Image class="media-bg" src={work.image} alt="" aria-hidden="true" widths={[160]} sizes="160px" />
+    )}
+    <Image
+      src={work.image}
+      alt={work.imageAlt}
+      widths={shape === 'poster' ? [320, 520] : [460, 760]}
+      sizes={shape === 'poster' ? '(max-width: 640px) 50vw, 260px' : '(max-width: 640px) 100vw, 380px'}
+    />
+  </div>
+  <div class="body">
+    <p class="kind">{work.kind} · {work.role}</p>
+    <h3>{work.title}</h3>
+    {work.awards && work.awards.length > 0 && (
+      <ul class="awards">
+        {work.awards.map((a) => <li class="award">{a}</li>)}
+      </ul>
+    )}
+    {(work.link || listen.length > 0) && (
+      <ul class="pills">
+        {listen.map((l) => (
+          <li>
+            <a class="pill listen" href={l.href} target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z" /></svg>
+              {listen.length > 1 || l.label !== 'Spotify' ? `Spotify · ${l.label}` : 'Listen on Spotify'}
+            </a>
+          </li>
+        ))}
+        {work.link && (
+          <li><a class="pill" href={work.link.href} target="_blank" rel="noopener">{work.link.label} ↗</a></li>
+        )}
+      </ul>
+    )}
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    transition: transform 0.45s var(--ease), border-color 0.3s, box-shadow 0.45s var(--ease);
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+    box-shadow: 0 18px 50px -24px rgba(117, 153, 211, 0.55);
+  }
+  .media { position: relative; overflow: hidden; background: var(--surface-2); }
+  .wide .media { aspect-ratio: 460 / 215; }
+  .poster .media { aspect-ratio: 4 / 5; }
+  .media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease), filter 0.5s;
+    filter: saturate(0.9);
+  }
+  .card:hover .media :global(img) { transform: scale(1.04); filter: saturate(1.05); }
+  .media.contain { display: grid; place-items: center; }
+  .media.contain :global(img:not(.media-bg)) { position: relative; height: auto; object-fit: contain; }
+  .media :global(.media-bg) {
+    position: absolute;
+    inset: -12%;
+    width: 124%;
+    height: 124%;
+    filter: blur(22px) brightness(0.55) !important;
+    transform: none !important;
+  }
+
+  .body { display: flex; flex-direction: column; gap: 0.55rem; padding: 1rem 1.1rem 1.2rem; flex: 1; }
+  .kind {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h3 { margin: 0; }
+  .awards { margin: 0.1rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.25rem; }
+  .pills { margin-top: auto; padding-top: 0.4rem; }
+  .listen { color: var(--text); border-color: rgba(138, 181, 189, 0.45); }
+</style>

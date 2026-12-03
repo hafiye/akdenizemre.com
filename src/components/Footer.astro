@@ -1,0 +1,70 @@
+---
+import Stone from './Stone.astro';
+import { site, nav } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <Stone class="foot-stone" />
+      <div>
+        <p class="foot-name">{site.name}</p>
+        <p class="muted">{site.titles.join(' · ')}<br />{site.location}</p>
+      </div>
+    </div>
+
+    <div class="foot-cols">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+      <ul>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        {site.links.map((l) => <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li>)}
+        <li><a href="/rss.xml">RSS</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <span>© {year} Emre Akdeniz</span>
+    <span>
+      Logo after the stone in Dürer’s <em>Melencolia I</em> ·
+      Logo &amp; website by <a href="https://nihanisler.com" target="_blank" rel="noopener">Nian</a>
+    </span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: clamp(40px, 8vw, 96px);
+    padding: clamp(40px, 6vw, 64px) 0 28px;
+    border-top: 1px solid var(--line);
+    background: linear-gradient(180deg, transparent, rgba(117, 153, 211, 0.05));
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem 3rem;
+  }
+  .foot-brand { display: flex; gap: 1rem; align-items: flex-start; }
+  .foot-brand :global(.foot-stone) { width: 42px; height: 42px; color: var(--muted); flex: none; }
+  .foot-name { margin: 0 0 0.2rem; font-weight: 760; font-stretch: 115%; }
+  .foot-brand p.muted { margin: 0; font-size: 0.88rem; }
+  .foot-cols { display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; }
+  .foot-cols ul { margin: 0; padding: 0; list-style: none; display: grid; align-content: start; gap: 0.35rem; font-size: 0.9rem; }
+  .foot-cols a { color: var(--muted); text-decoration: none; }
+  .foot-cols a:hover { color: var(--text); }
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: 2.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .legal a { color: var(--text); text-decoration: none; }
+  .legal a:hover { color: var(--teal-soft); }
+</style>

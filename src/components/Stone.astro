@@ -1,0 +1,46 @@
+---
+// Emre's logo: the stone from Dürer's Melencolia I, drawn by Nian.
+// variant "filled": faces tinted with the business-card colours.
+// variant "outline": single-colour line drawing (uses currentColor).
+interface Props {
+  variant?: 'filled' | 'outline';
+  class?: string;
+  title?: string;
+}
+const { variant = 'outline', class: cls, title } = Astro.props;
+const id = `st${Math.random().toString(36).slice(2, 8)}`;
+---
+{variant === 'filled' ? (
+  <svg class={cls} viewBox="0 0 497.77 491.94" role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} aria-label={title}>
+    <defs>
+      <linearGradient id={`${id}-big`} x1="455.77" y1="385.55" x2="229.84" y2="-5.78" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#7599d3" />
+        <stop offset="0.55" stop-color="#9aa9cf" />
+        <stop offset="1" stop-color="#c9c3d1" />
+      </linearGradient>
+      <linearGradient id={`${id}-top`} x1="172.6" y1="11.81" x2="384.8" y2="11.81" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#eef0f3" />
+        <stop offset="1" stop-color="#b8cfd6" />
+      </linearGradient>
+      <linearGradient id={`${id}-left`} x1="0" y1="166.35" x2="178.36" y2="166.35" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#2a4250" />
+        <stop offset="1" stop-color="#3d6b78" />
+      </linearGradient>
+      <linearGradient id={`${id}-front`} x1="386.37" y1="457.16" x2="42.37" y2="258.55" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#4f7fa8" />
+        <stop offset="1" stop-color="#5fa3ad" />
+      </linearGradient>
+    </defs>
+    <path fill={`url(#${id}-big)`} d="M178.16,24.06l-59.33,125.86c-.11.23-.05.5.14.67l293.95,259.25c.32.28.81.13.93-.27l83.9-299.43c.09-.31-.09-.62-.4-.71L388.79,11.48c-1.17-1.05-2.71-1.59-4.27-1.49-23.42,1.5-206.25,13.84-206.36,14.07Z" />
+    <path fill={`url(#${id}-top)`} d="M384.68,9.99l-206.32,13.64-5.74-22.7c-.12-.48.26-.95.75-.92l211.3,9.74c.16,0,.16.25,0,.26Z" />
+    <path fill={`url(#${id}-left)`} d="M171.56,1.21l-49.92,76.58L0,331.78l118.65-181.47,59.72-126.68-5.62-22.22c-.14-.55-.87-.68-1.18-.2Z" />
+    <path fill={`url(#${id}-front)`} d="M119.8,454.91l225.41,37.01c.54.09,1.08-.12,1.43-.54l66-79.79c.53-.64.45-1.58-.17-2.13L119.98,151.48c-.7-.62-1.79-.47-2.3.31L.77,330.6c-.45.69-.37,1.61.21,2.2l116.85,121.08c.53.55,1.22.91,1.98,1.04Z" />
+  </svg>
+) : (
+  <svg class={cls} viewBox="0 0 511.58 506.22" fill="none" stroke="currentColor" stroke-width="14" stroke-linejoin="round" role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} aria-label={title}>
+    <path d="M184.5,30.17l-59.6,126.44c-.11.23-.05.51.14.68l295.31,260.45c.32.28.82.13.93-.28l84.28-300.82c.09-.31-.1-.63-.4-.71l-109.05-98.4c-1.17-1.06-2.72-1.6-4.29-1.5-23.53,1.51-207.2,13.9-207.31,14.13Z" />
+    <path d="M391.97,16.04l-207.27,13.7-5.77-22.81c-.12-.49.26-.95.76-.93l212.28,9.78c.16,0,.17.25,0,.26Z" />
+    <path d="M177.86,7.21l-50.15,76.94L5.51,339.32l119.19-182.31,59.99-127.27-5.65-22.33c-.14-.56-.88-.68-1.19-.2Z" />
+    <path d="M125.87,463.02l226.46,37.18c.54.09,1.09-.12,1.44-.54l66.31-80.16c.53-.64.46-1.59-.17-2.14L126.04,158.18c-.71-.62-1.8-.47-2.31.31L6.29,338.13c-.45.7-.37,1.61.21,2.21l117.39,121.64c.53.55,1.23.92,1.98,1.04Z" />
+  </svg>
+)}

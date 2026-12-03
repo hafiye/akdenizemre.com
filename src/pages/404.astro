@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Stone from '../components/Stone.astro';
+---
+<Base title="Not found">
+  <div class="wrap nf">
+    <Stone class="nf-stone" />
+    <h1>Unheard of.</h1>
+    <p class="muted">This page doesn’t exist, or it moved when the site did.</p>
+    <a class="btn" href="/">Back home</a>
+  </div>
+</Base>
+
+<style>
+  .nf { min-height: 62vh; display: grid; place-content: center; justify-items: center; text-align: center; gap: 0.4rem; }
+  .nf :global(.nf-stone) { width: 64px; height: 64px; color: var(--muted); margin-bottom: 1rem; }
+</style>

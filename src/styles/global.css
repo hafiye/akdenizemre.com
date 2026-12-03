@@ -1,0 +1,209 @@
+/* ------------------------------------------------------------------
+   Colours come from Emre's business card: a grainy gradient of
+   teal, mauve-grey and periwinkle blue, here glowing on a dark base.
+   ------------------------------------------------------------------ */
+:root {
+  --bg: #0f1115;
+  --surface: #161a20;
+  --surface-2: #1c2129;
+  --line: rgba(190, 205, 222, 0.12);
+  --line-strong: rgba(190, 205, 222, 0.24);
+  --text: #e9ecf0;
+  --muted: #9aa3ae;
+
+  --teal: #6cafb8;
+  --teal-soft: #8ab5bd;
+  --mauve: #b2aeba;
+  --peri: #7599d3;
+  --accent: var(--teal-soft);
+
+  --aura: linear-gradient(120deg, var(--teal) 0%, var(--mauve) 45%, var(--peri) 100%);
+
+  /* Placeholder for Aksen (the card's font, commercial licence).
+     Swap 'Archivo Variable' for 'Aksen' once web files are bought. */
+  --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+
+  --wrap: 1180px;
+  --radius: 14px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Soft aura in the page background, like the card's glow. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -20vmax;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(40vmax 32vmax at 82% 8%, rgba(117, 153, 211, 0.16), transparent 70%),
+    radial-gradient(36vmax 30vmax at 6% 46%, rgba(108, 175, 184, 0.12), transparent 70%),
+    radial-gradient(42vmax 30vmax at 60% 100%, rgba(178, 174, 186, 0.08), transparent 70%);
+}
+
+/* Film grain over everything, like the card's texture. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--teal-soft); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2, h3 {
+  margin: 0 0 0.5em;
+  line-height: 1.05;
+  font-weight: 760;
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
+h3 { font-size: 1.15rem; font-stretch: 105%; letter-spacing: 0; }
+p { margin: 0 0 1em; }
+
+.wrap {
+  width: min(100% - 2 * clamp(20px, 5vw, 48px), var(--wrap));
+  margin-inline: auto;
+}
+
+.muted { color: var(--muted); }
+
+/* Small uppercase label above headings. */
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-stretch: 118%;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Page title block used on inner pages. */
+.page-head { padding: clamp(48px, 9vw, 110px) 0 clamp(28px, 5vw, 56px); }
+.page-head p { max-width: 620px; color: var(--muted); font-size: 1.08rem; }
+
+.section { padding: clamp(56px, 9vw, 112px) 0; }
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.section-head h2 { margin: 0; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.8em 1.35em;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-stretch: 110%;
+  text-decoration: none;
+  transition: border-color 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.btn:hover { border-color: var(--teal-soft); color: var(--text); background: rgba(138, 181, 189, 0.08); }
+.btn-solid {
+  border: 0;
+  color: #0f1115;
+  background: var(--aura);
+  background-size: 160% 100%;
+  background-position: 0% 0;
+  transition: background-position 0.5s var(--ease);
+}
+.btn-solid:hover { color: #0f1115; background: var(--aura); background-size: 160% 100%; background-position: 100% 0; }
+
+/* Small pill links: "Steam", "Spotify · Vol. 1" */
+.pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.28em 0.75em;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: 0.78rem;
+  font-weight: 560;
+  text-decoration: none;
+  color: var(--muted);
+  transition: border-color 0.2s, color 0.2s;
+}
+a.pill:hover { border-color: var(--teal-soft); color: var(--text); }
+.pill svg { width: 0.95em; height: 0.95em; }
+
+/* Award ribbon on a card */
+.award {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.award::before {
+  content: '';
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: var(--aura);
+  box-shadow: 0 0 10px rgba(138, 181, 189, 0.7);
+}
+
+/* Text set in the card's gradient */
+.aura-text {
+  background: var(--aura);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Fade-in on scroll (see Base.astro) */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}

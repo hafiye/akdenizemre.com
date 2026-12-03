@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  posts: CollectionEntry<'unheard-of'>[];
+  compact?: boolean;
+}
+const { posts, compact = false } = Astro.props;
+const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<ol class:list={['posts', { compact }]}>
+  {posts.map((p, i) => (
+    <li>
+      <a href={`/unheard-of/${p.id}/`}>
+        <span class="no">{String(posts.length - i).padStart(2, '0')}</span>
+        <span class="txt">
+          <span class="title">{p.data.title}</span>
+          {!compact && <span class="desc">{p.data.description}</span>}
+          <time datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}{p.data.project && ` · ${p.data.project}`}</time>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .posts { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .posts li { border-bottom: 1px solid var(--line); }
+  .posts a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: 1.2rem;
+    padding: 1.3rem 0.2rem;
+    text-decoration: none;
+    transition: padding 0.3s var(--ease);
+  }
+  .posts a:hover { color: var(--text); padding-left: 0.8rem; }
+  .no { font-size: 0.8rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .txt { display: flex; flex-direction: column; gap: 0.3rem; }
+  .title { font-size: 1.25rem; font-weight: 700; font-stretch: 110%; line-height: 1.2; }
+  .compact .title { font-size: 1.08rem; }
+  .desc { color: var(--muted); }
+  time { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .arrow { color: var(--muted); transition: transform 0.3s var(--ease), color 0.3s; }
+  .posts a:hover .arrow { transform: translateX(4px); color: var(--teal-soft); }
+</style>
