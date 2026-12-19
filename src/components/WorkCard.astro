@@ -33,7 +33,7 @@ const alt =
     />
   </div>
   <div class="body">
-    <p class="kind">{term(work.kind, lang)} · {term(work.role, lang)}</p>
+    <p class="kind">{work.kind && `${term(work.kind, lang)} · `}{term(work.role, lang)}</p>
     <h3>{title}</h3>
     {work.awards && work.awards.length > 0 && (
       <ul class="awards">

@@ -83,8 +83,6 @@ export function navFor(lang: Lang) {
 // Turkish for the words used in src/data/work.ts (kinds, roles, awards, link labels).
 // Anything not listed here is shown as it is in both languages.
 const terms: Record<string, string> = {
-  Game: 'Oyun',
-  Games: 'Oyunlar',
   'Short Film': 'Kısa Film',
   'Feature Horror Film': 'Uzun Metraj Korku Filmi',
   'TV Series': 'Dizi',

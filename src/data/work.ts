@@ -32,7 +32,7 @@ export interface Work {
   titleTr?: string; // only when the Turkish title differs
   // kind, role, awards and link labels are translated in src/i18n/index.ts (terms):
   // add a line there when you use a new word.
-  kind: string; // "Game", "TV Series", "Short Film"...
+  kind?: string; // "TV Series", "Short Film"...
   role: string;
   image: ImageMetadata;
   imageAlt: string;
@@ -50,7 +50,6 @@ export const games: Work[] = [
     slug: 'vampire-therapist-spinoff',
     title: 'Unannounced Vampire Therapist Spin-off',
     titleTr: 'Duyurulmamış Vampire Therapist Spin-off Oyunu',
-    kind: 'Game',
     role: 'Music & Sound Design',
     image: vampireTherapist,
     imageAlt: 'Vampire Therapist key art',
@@ -60,7 +59,6 @@ export const games: Work[] = [
   {
     slug: 'leila',
     title: 'Leila',
-    kind: 'Game',
     role: 'Music & Sound Design',
     image: leila,
     imageAlt: 'Leila key art',
@@ -72,7 +70,6 @@ export const games: Work[] = [
   {
     slug: 'good-heavens',
     title: 'Good Heavens',
-    kind: 'Game',
     role: 'Music & Sound Design',
     image: goodHeavens,
     imageAlt: 'Good Heavens key art',
@@ -81,7 +78,6 @@ export const games: Work[] = [
   {
     slug: 'intercept-course',
     title: 'Intercept Course',
-    kind: 'Game',
     role: 'Music & Sound Design',
     image: interceptCourse,
     imageAlt: 'Intercept Course key art',
@@ -90,7 +86,6 @@ export const games: Work[] = [
   {
     slug: 'fields-of-aaru',
     title: 'Fields of Aaru',
-    kind: 'Game',
     role: 'Music',
     image: fieldsOfAaru,
     imageAlt: 'Fields of Aaru key art',
@@ -99,7 +94,6 @@ export const games: Work[] = [
   {
     slug: 'witchs-binder',
     title: "Witch's Binder",
-    kind: 'Game',
     role: 'Music & Sound Design',
     image: witchsBinder,
     imageAlt: "Witch's Binder key art",
@@ -109,7 +103,6 @@ export const games: Work[] = [
   {
     slug: 'pass-the-collage',
     title: 'Pass the Collage',
-    kind: 'Game',
     role: 'Music & Sound Design',
     image: passTheCollage,
     imageAlt: 'Pass the Collage key art',
@@ -118,7 +111,6 @@ export const games: Work[] = [
   {
     slug: 'automyth',
     title: 'Automyth: Maze Defense',
-    kind: 'Game',
     role: 'Music & Sound Design',
     image: automyth,
     imageAlt: 'Automyth: Maze Defense key art',
@@ -128,7 +120,6 @@ export const games: Work[] = [
     slug: 'mindlabor',
     title: 'Mindlabor (6 games)',
     titleTr: 'Mindlabor (6 oyun)',
-    kind: 'Games',
     role: 'Music',
     image: mindlabor,
     imageAlt: 'Mindlabor games: Quadrata, Lovux, Netoo, Pight, Boltz, Foush',
@@ -137,7 +128,6 @@ export const games: Work[] = [
   {
     slug: 're-activated',
     title: 'Re-Activated',
-    kind: 'Game',
     role: 'Music',
     image: reActivated,
     imageAlt: 'Re-Activated key art',
